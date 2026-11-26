@@ -1,0 +1,29 @@
+{
+  "preset": "awq-gptq",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "Llama 3.3 70B Instruct · AWQ / GPTQ",
+  "gpu_profile": "2 × H100 · 80 GB each",
+  "topology": "Same-node build and validation",
+  "disk_guide": "450 GB",
+  "components": [
+    "LLM Compressor",
+    "vLLM",
+    "private calibration corpus",
+    "release manifest"
+  ],
+  "flow": [
+    "BF16 checkpoint",
+    "calibration",
+    "INT4",
+    "quality and throughput gate"
+  ],
+  "output": "AWQ and GPTQ candidates with hashes, calibration lineage and a runtime compatibility report.",
+  "requirements": "Choose the supported compression recipe for the actual model revision and intended serving GPU. Confirm checkpoint terms before redistribution.",
+  "acceptance": "Compare quality and throughput under identical prompts, context and memory limits, then load the winner on the target fleet.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/vllm-project/llm-compressor",
+    "https://docs.vllm.ai/en/latest/features/quantization/"
+  ]
+}

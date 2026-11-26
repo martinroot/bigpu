@@ -1,0 +1,30 @@
+{
+  "preset": "flux-catalog",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "FLUX.2 [klein] 4B",
+  "gpu_profile": "3 × RTX 5090 · 32 GB each",
+  "topology": "Independent image workers",
+  "disk_guide": "150 GB / worker",
+  "components": [
+    "ComfyUI",
+    "queue",
+    "object storage",
+    "deterministic mask compositing"
+  ],
+  "flow": [
+    "SKU images",
+    "masks",
+    "batch generation",
+    "composite",
+    "review"
+  ],
+  "output": "A batch API that preserves source pixels in protected regions and returns the image variants by SKU.",
+  "requirements": "Use explicit masks and composite original product regions. Pin the model and workflow graph.",
+  "acceptance": "Verify protected-pixel parity, rejection rates and approved variants per GPU-hour.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+    "https://docs.comfy.org/"
+  ]
+}

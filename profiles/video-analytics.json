@@ -1,0 +1,30 @@
+{
+  "preset": "video-analytics",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "YOLOX via ONNX / TensorRT",
+  "gpu_profile": "1 × L4 24 GB",
+  "topology": "GPU inference + hardware decode",
+  "disk_guide": "100 GB",
+  "components": [
+    "DeepStream",
+    "TensorRT",
+    "YOLOX detector",
+    "RTSP ingress",
+    "event sink"
+  ],
+  "flow": [
+    "RTSP",
+    "decode",
+    "detect and track",
+    "event"
+  ],
+  "output": "Timestamped zone-entry and dwell events, stream health and reconnect behavior.",
+  "requirements": "Measure codec and decode capacity at your FPS. Define access and retention before connecting production cameras.",
+  "acceptance": "Test event precision, stream drops and p95 event latency at target stream density.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://docs.nvidia.com/metropolis/deepstream/dev-guide/",
+    "https://github.com/NVIDIA/TensorRT-LLM"
+  ]
+}

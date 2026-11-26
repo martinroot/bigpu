@@ -1,0 +1,30 @@
+{
+  "preset": "fp8-lab",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "Qwen3.8-27B · BF16 / NVFP4",
+  "gpu_profile": "1 × RTX PRO 6000 Blackwell 96 GB",
+  "topology": "Single GPU build and replay",
+  "disk_guide": "300 GB",
+  "components": [
+    "LLM Compressor",
+    "vLLM",
+    "NVFP4",
+    "quality gate"
+  ],
+  "flow": [
+    "BF16",
+    "calibration",
+    "NVFP4",
+    "production trace replay"
+  ],
+  "output": "Pinned output checkpoint, per-task quality deltas and cost estimates by GPU class.",
+  "requirements": "A 96 GB card provides calibration headroom. Re-run the exact NVFP4 artifact on the intended SM120 host and check available kernels.",
+  "acceptance": "Compare schema pass rate, accepted jobs per dollar and worst-case VRAM on the target serving hardware.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/vllm-project/llm-compressor",
+    "https://docs.vllm.ai/en/latest/features/quantization/",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B"
+  ]
+}

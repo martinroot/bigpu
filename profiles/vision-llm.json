@@ -1,0 +1,29 @@
+{
+  "preset": "vision-llm",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "Qwen3-VL-8B-Instruct",
+  "gpu_profile": "1 × RTX 5090 32 GB",
+  "topology": "Single VLM endpoint",
+  "disk_guide": "120 GB",
+  "components": [
+    "vLLM",
+    "Qwen3-VL-8B-Instruct",
+    "JSON Schema",
+    "review queue"
+  ],
+  "flow": [
+    "Image",
+    "size checks",
+    "VLM",
+    "validated JSON or review"
+  ],
+  "output": "A visual inspection endpoint returning evidence, defect labels and a human-review route.",
+  "requirements": "Fix image size and schema limits. Calibrate thresholds with hard negatives and route ambiguous decisions to review.",
+  "acceptance": "Score per-class recall, false rejects, schema validity and p95 latency on held-out images.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://huggingface.co/Qwen",
+    "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+  ]
+}

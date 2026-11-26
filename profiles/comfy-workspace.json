@@ -1,0 +1,29 @@
+{
+  "preset": "comfy-workspace",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "FLUX.2 [klein] 4B",
+  "gpu_profile": "1 × RTX 5090 32 GB",
+  "topology": "Single GPU workspace",
+  "disk_guide": "150 GB",
+  "components": [
+    "ComfyUI",
+    "pinned custom nodes",
+    "FLUX.2 [klein] 4B",
+    "asset storage"
+  ],
+  "flow": [
+    "Brief + reference",
+    "approved graph",
+    "image",
+    "review"
+  ],
+  "output": "A private UI, versioned workflow files and export with generation settings.",
+  "requirements": "Review model, LoRA and node licenses. Keep custom nodes on an allowlist and run the UI behind authentication.",
+  "acceptance": "Open the workflow on a clean worker and reproduce the reference output profile with fixed inputs.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://docs.comfy.org/",
+    "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "preset": "gpu-observability",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "vLLM metrics + NVIDIA DCGM",
+  "gpu_profile": "CPU control plane + GPU exporters",
+  "topology": "Shared telemetry across workers",
+  "disk_guide": "100 GB / collector",
+  "components": [
+    "DCGM Exporter",
+    "Prometheus",
+    "Grafana",
+    "workload labels",
+    "usage counters"
+  ],
+  "flow": [
+    "Workers",
+    "metrics",
+    "cost allocation",
+    "alerts"
+  ],
+  "output": "Grafana views for fleet utilization, cost per job and worker health with explicit attribution rules.",
+  "requirements": "Separate tenant usage from shared idle capacity. Confirm GPU counters are available on the rented host class.",
+  "acceptance": "Reconcile one billing window to measured GPU-hours and validate alerts by simulating a worker failure.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/NVIDIA/dcgm-exporter",
+    "https://docs.vast.ai/guides/instances/docker-environment"
+  ]
+}

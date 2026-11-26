@@ -1,0 +1,33 @@
+{
+  "preset": "vllm-start",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "Inferact/Qwen3.8-27B-NVFP4 · Qwen3.6-35B-A3B NVFP4 alternative",
+  "gpu_profile": "10 × RTX 5090 · 32 GB each",
+  "topology": "10 × TP1 replicas",
+  "disk_guide": "120 GB / worker",
+  "components": [
+    "vLLM with a pinned 27B NVFP4 revision",
+    "queue-aware gateway",
+    "versioned usage logs",
+    "Prometheus"
+  ],
+  "flow": [
+    "Traffic replay",
+    "admission & routing",
+    "vLLM replicas",
+    "token and quality report"
+  ],
+  "output": "One OpenAI-compatible URL with a spend report for visible output tokens, reasoning tokens and accepted jobs. Compare 1, 2 and 10 active replicas against the same traffic replay.",
+  "requirements": "Use one complete checkpoint per card. Start with an 8K text-only profile and eager mode, which the upstream single-card recipe uses to avoid CUDA graph capture OOM. Cap concurrency and test the pinned SM120 runtime. The optional Qwen3.7-Max route is a separately billed external API and must be explicitly enabled. Validate the alternative 35B MoE checkpoint on the same host profile before switching.",
+  "acceptance": "Compare cost per million delivered output tokens and cost per accepted job at the same quality, p95 TTFT and p95 inter-token latency. Charge idle, failed jobs and retries to the test window.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B",
+    "https://recipes.vllm.ai/Qwen/Qwen3.6-35B-A3B",
+    "https://qwen.ai/blog?id=qwen3.7",
+    "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+    "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+  ],
+  "candidate_replica_command": "vllm serve Inferact/Qwen3.8-27B-NVFP4 \\\n  --tensor-parallel-size 1 --max-model-len 8192 \\\n  --kv-cache-dtype fp8 --enforce-eager \\\n  --language-model-only --max-num-seqs 8 \\\n  --reasoning-parser qwen3"
+}

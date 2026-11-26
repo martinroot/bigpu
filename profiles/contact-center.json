@@ -1,0 +1,29 @@
+{
+  "preset": "contact-center",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "Whisper large-v3 + Qwen3.5-9B",
+  "gpu_profile": "1 × L40S 48 GB",
+  "topology": "Sequential GPU stages",
+  "disk_guide": "180 GB",
+  "components": [
+    "WhisperX",
+    "speaker diarization",
+    "Qwen extraction",
+    "redaction rules"
+  ],
+  "flow": [
+    "Audio",
+    "diarization and ASR",
+    "redaction",
+    "rubric score"
+  ],
+  "output": "Speaker-tagged transcript, evidence-linked QA results and review records.",
+  "requirements": "Confirm model access for diarization and define consent and retention controls for your recordings. Review overlap and language switching.",
+  "acceptance": "Check speaker attribution, sensitive-field leakage and rubric agreement with human reviewers.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/m-bain/whisperX",
+    "https://huggingface.co/Qwen"
+  ]
+}

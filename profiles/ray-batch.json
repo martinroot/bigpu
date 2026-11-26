@@ -1,0 +1,31 @@
+{
+  "preset": "ray-batch",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "Qwen3-Embedding-4B + PaddleOCR",
+  "gpu_profile": "4 × RTX 5090 · 32 GB each",
+  "topology": "Ray head + 4 GPU workers",
+  "disk_guide": "200 GB / worker",
+  "components": [
+    "Ray Jobs",
+    "shard manifests",
+    "object storage",
+    "idempotent writes"
+  ],
+  "flow": [
+    "Corpus",
+    "stable shards",
+    "GPU jobs",
+    "manifest reconciliation"
+  ],
+  "output": "An overnight backfill plan with pause, resume, retries and per-stage cost reporting.",
+  "requirements": "Set up private reachability between nodes and externalize job state and artifacts. Use interruptible hosts only for restartable shards.",
+  "acceptance": "Remove a worker during replay and verify every shard reaches a terminal state without duplicate outputs.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://docs.ray.io/en/latest/",
+    "https://github.com/QwenLM/Qwen3-Embedding",
+    "https://github.com/PaddlePaddle/PaddleOCR",
+    "https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html"
+  ]
+}

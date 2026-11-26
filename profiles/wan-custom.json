@@ -1,0 +1,30 @@
+{
+  "preset": "wan-custom",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "Wan2.2 T2V/I2V-A14B + approved LoRA",
+  "gpu_profile": "1 × H100 80 GB",
+  "topology": "Single GPU worker + policy gateway",
+  "disk_guide": "320 GB",
+  "components": [
+    "Wan2.2 A14B",
+    "ComfyUI or native runner",
+    "moderation hooks",
+    "artifact TTL"
+  ],
+  "flow": [
+    "Request",
+    "policy checks",
+    "render",
+    "output review"
+  ],
+  "output": "A private video queue with per-workspace model access, output checks, decision logs and expiring assets.",
+  "requirements": "Local rendering uses Wan2.2 or compatible licensed client weights. Wan3.0 is an optional external API with its own rules and separate opt-in.",
+  "acceptance": "Check clip quality, blocked-input and blocked-output scenarios, workspace isolation and expiry enforcement.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/Wan-Video/Wan2.2",
+    "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan3-video-generation-guide",
+    "https://docs.comfy.org/"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "preset": "enterprise-rag",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "Qwen3.8-27B NVFP4 + Qwen3-Embedding-4B + Qwen3-Reranker-4B",
+  "gpu_profile": "2 × RTX 5090 · 32 GB each",
+  "topology": "Generator + retrieval GPU",
+  "disk_guide": "220 GB / node",
+  "components": [
+    "vLLM",
+    "Qdrant hybrid search",
+    "Docling",
+    "tenant-scoped retrieval gateway"
+  ],
+  "flow": [
+    "Document ingest",
+    "ACL filter",
+    "retrieve",
+    "rerank",
+    "answer with citations"
+  ],
+  "output": "Cited answer API, index rebuild workflow and a retrieval test set with denied-document cases.",
+  "requirements": "Pass user identity into retrieval. Attach ACL metadata at ingestion and recheck cited documents before returning a response. Benchmark concurrent retrieval and generation separately.",
+  "acceptance": "Measure Recall@k and citation accuracy. Denied documents must never appear in answers, citations or shared caches.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-deployment-guide/latest/abstract.html",
+    "https://qdrant.tech/documentation/concepts/hybrid-queries/",
+    "https://github.com/QwenLM/Qwen3-Embedding",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B"
+  ]
+}

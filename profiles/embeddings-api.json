@@ -1,0 +1,28 @@
+{
+  "preset": "embeddings-api",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "Qwen3-Embedding-4B + Qwen3-Reranker-4B",
+  "gpu_profile": "1 × L40S 48 GB",
+  "topology": "Two model services on one GPU",
+  "disk_guide": "120 GB",
+  "components": [
+    "Two vLLM pooling services",
+    "vector versioning",
+    "batched endpoints"
+  ],
+  "flow": [
+    "Text",
+    "embeddings",
+    "candidate search",
+    "rerank"
+  ],
+  "output": "Versioned vector and rerank APIs with independent batching and an index migration plan.",
+  "requirements": "Pin embedding dimensions and text instructions. Rebuild the index when changing embedding representation. Size both services together.",
+  "acceptance": "Measure nDCG@10 and recall per language, plus documents per second at target p95 latency.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/QwenLM/Qwen3-Embedding",
+    "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "preset": "ocr-at-scale",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "PP-OCRv5",
+  "gpu_profile": "2 × RTX 4090 · 24 GB each",
+  "topology": "Two independent OCR workers",
+  "disk_guide": "120 GB / worker",
+  "components": [
+    "PaddleOCR",
+    "page queue",
+    "deskew",
+    "object storage",
+    "confidence rules"
+  ],
+  "flow": [
+    "Scans",
+    "normalize",
+    "OCR",
+    "review or downstream import"
+  ],
+  "output": "Page-level text, bounding boxes and review tasks with immutable input references.",
+  "requirements": "Route handwriting and degraded scans separately. Tune thresholds by form type and language.",
+  "acceptance": "Measure character error rate, review volume and pages per GPU-hour on real forms.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/PaddlePaddle/PaddleOCR"
+  ]
+}

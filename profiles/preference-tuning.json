@@ -1,0 +1,32 @@
+{
+  "preset": "preference-tuning",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "Qwen3.5-9B · SFT adapter + DPO",
+  "gpu_profile": "2 × L40S · 48 GB each",
+  "topology": "One node · distributed trainer",
+  "disk_guide": "300 GB",
+  "components": [
+    "Argilla pair review",
+    "TRL DPOTrainer",
+    "PEFT",
+    "MLflow",
+    "versioned evaluation set"
+  ],
+  "flow": [
+    "Ranked pairs",
+    "frozen preference dataset",
+    "DPO",
+    "blind evaluation"
+  ],
+  "output": "Review UI, preference adapter, reproducible run and per-policy win-rate report.",
+  "requirements": "Balance preference pairs by scenario and answer length. Keep policy changes and evaluation rubrics versioned.",
+  "acceptance": "Measure blind win rate, reviewer agreement and regressions on out-of-domain requests.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://huggingface.co/Qwen",
+    "https://huggingface.co/docs/trl/index",
+    "https://docs.argilla.io/latest/",
+    "https://www.mlflow.org/docs/latest/tracking/"
+  ]
+}

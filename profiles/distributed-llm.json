@@ -1,0 +1,32 @@
+{
+  "preset": "distributed-llm",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "Qwen3.8-Flash-Next-FP8",
+  "gpu_profile": "8 × H200 per node",
+  "topology": "TEP8 · optional second node",
+  "disk_guide": "600 GB / node",
+  "components": [
+    "vLLM",
+    "expert parallelism",
+    "Triton MoE backend",
+    "NCCL",
+    "trace replay"
+  ],
+  "flow": [
+    "Qualify fabric",
+    "load model",
+    "benchmark node",
+    "add replica"
+  ],
+  "output": "A single-node baseline, optional dual-node replica configuration and trace-driven cost report.",
+  "requirements": "The upstream H200 profile requires expert parallelism for this FP8 checkpoint. Qualify intra-node fabric first. A second node serves independent requests through the gateway.",
+  "acceptance": "Compare one and two nodes under the same latency and quality limits. Simulate node loss and verify request recovery.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next",
+    "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/",
+    "https://docs.ray.io/en/latest/",
+    "https://github.com/NVIDIA/nccl-tests"
+  ]
+}

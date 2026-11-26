@@ -1,0 +1,30 @@
+{
+  "preset": "mllm-router",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "Qwen3.5-9B + Qwen3.8-27B + Qwen3.7-Max API",
+  "gpu_profile": "2 × RTX 5090 · 32 GB each",
+  "topology": "Independent models + opt-in API",
+  "disk_guide": "120 GB / worker",
+  "components": [
+    "LiteLLM Proxy",
+    "vLLM",
+    "task-class policies",
+    "per-tenant usage"
+  ],
+  "flow": [
+    "Task class",
+    "local model",
+    "outcome check",
+    "approved escalation"
+  ],
+  "output": "A single endpoint with default-local routing, per-team budgets, canary policies and an audit trail.",
+  "requirements": "External escalation is opt-in per tenant. A failed response can be rerouted before streaming begins. Deduplicate any tool side effects using request IDs.",
+  "acceptance": "Replay real traces and compare cost per completed workflow, valid tool calls and external egress by tenant.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://docs.litellm.ai/docs/routing",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B",
+    "https://qwen.ai/blog?id=qwen3.7"
+  ]
+}

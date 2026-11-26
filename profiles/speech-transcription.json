@@ -1,0 +1,28 @@
+{
+  "preset": "speech-transcription",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "Parakeet TDT 0.6B v3",
+  "gpu_profile": "1 × RTX 4090 24 GB",
+  "topology": "GPU batch worker",
+  "disk_guide": "100 GB",
+  "components": [
+    "NeMo ASR",
+    "Parakeet TDT",
+    "FFmpeg",
+    "chunk queue"
+  ],
+  "flow": [
+    "Audio",
+    "normalized chunks",
+    "ASR",
+    "timestamped output"
+  ],
+  "output": "A batch API emitting JSON and SRT, with source time offsets and transcript versioning.",
+  "requirements": "Validate supported languages and timestamps on your recordings. Keep audio processing and retention within the selected workspace.",
+  "acceptance": "Measure WER by language, timing accuracy and audio hours transcribed per GPU-hour.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+  ]
+}

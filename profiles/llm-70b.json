@@ -1,0 +1,29 @@
+{
+  "preset": "llm-70b",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "gpt-oss-120b · native MXFP4",
+  "gpu_profile": "1 × H100 80 GB",
+  "topology": "Single node · TP1",
+  "disk_guide": "220 GB",
+  "components": [
+    "vLLM",
+    "gpt-oss-120b",
+    "Harmony parsing",
+    "per-route reasoning budgets"
+  ],
+  "flow": [
+    "Request",
+    "reasoning profile",
+    "model",
+    "structured response"
+  ],
+  "output": "An endpoint with separate routes for short summaries and deep research, plus token accounting by reasoning effort.",
+  "requirements": "80 GB is a starting model profile. Cap context and concurrency against measured peak memory. Keep tool execution isolated in the application layer.",
+  "acceptance": "Validate Harmony outputs and measure accepted reports per GPU-hour at each reasoning budget.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/openai/gpt-oss",
+    "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+  ]
+}

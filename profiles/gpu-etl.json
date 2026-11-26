@@ -1,0 +1,28 @@
+{
+  "preset": "gpu-etl",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "cuDF + cuML Random Forest",
+  "gpu_profile": "1 × L40S 48 GB",
+  "topology": "GPU batch worker",
+  "disk_guide": "300 GB",
+  "components": [
+    "RAPIDS cuDF and cuML",
+    "Parquet",
+    "JupyterLab",
+    "feature manifest"
+  ],
+  "flow": [
+    "Events",
+    "point-in-time joins",
+    "features",
+    "validation"
+  ],
+  "output": "A GPU notebook and scheduled job that emit versioned Parquet with a feature manifest.",
+  "requirements": "Use chronological splits and point-in-time joins. Profile GPU memory and disk I/O with real partition sizes.",
+  "acceptance": "Check parity with the CPU reference, leakage tests and total wall time including I/O.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://docs.rapids.ai/api/cudf/stable/"
+  ]
+}

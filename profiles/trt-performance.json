@@ -1,0 +1,27 @@
+{
+  "preset": "trt-performance",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "Llama 3.1 8B Instruct · BF16 / FP8",
+  "gpu_profile": "1 × H100 80 GB",
+  "topology": "Single node · pinned engine",
+  "disk_guide": "180 GB",
+  "components": [
+    "TensorRT-LLM",
+    "Llama 3.1 8B Instruct",
+    "build and replay harness"
+  ],
+  "flow": [
+    "Checkpoint",
+    "engine build",
+    "replay",
+    "publish engine"
+  ],
+  "output": "A reproducible engine build, latency report and previous image digest for rollback.",
+  "requirements": "The engine build is tied to the selected GPU architecture, runtime and shape profiles. Check Llama terms for the intended use.",
+  "acceptance": "Compare TTFT and inter-token latency at matching quality and concurrency against the baseline runtime.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/NVIDIA/TensorRT-LLM"
+  ]
+}

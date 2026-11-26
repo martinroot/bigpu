@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e13"><title>PaddleOCR-VL · Invoice Intake — BI GPU</title><meta name="description" content="Extract invoice totals, line items and references into a review queue before ERP import.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/main.css">
+
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#catalog">Catalog</a><a href="../index.html#launch">Deployment</a></nav>
+<a class="button button-nav" href="../index.html#contact">Request early access <span aria-hidden="true">↗</span></a></div></div>
+<main id="main" class="detail blue"><div class="wrap">
+<div class="breadcrumbs"><a href="../index.html#catalog">← All templates</a><span>Knowledge & BI / Team</span></div>
+<section class="detail-hero"><div><div class="eyebrow"><span class="lamp"></span> TEMPLATE BI / 08 · Knowledge & BI</div><h1>PaddleOCR-VL · Invoice Intake</h1><p>Extract invoice totals, line items and references into a review queue before ERP import.</p><div class="model-line">PaddleOCR-VL + Qwen3.5-9B</div><div class="actions"><a class="button primary" href="mailto:launch@bigpu.site?subject=BI%20GPU%20early%20access%20/%20PaddleOCR-VL%20%C2%B7%20Invoice%20Intake&amp;body=Work%20email%3A%20%0ACompany%20/%20lab%3A%20%0AWorkload%3A%20%0ATarget%20volume%20or%20quality%20metric%3A%20%0A">Request this template ↗</a><a class="button secondary" download href="../profiles/document-intelligence.json">Download spec ↓</a></div></div>
+<aside class="spec"><div class="spec-label"><span>DEPLOYMENT PROFILE</span><span>BI / 08</span></div><dl><div><dt>Starting GPU profile</dt><dd>1 × L40S 48 GB</dd></div><div><dt>Topology</dt><dd>GPU worker + object storage</dd></div><div><dt>Disk estimate</dt><dd>160 GB</dd></div></dl><small>Early-access specification. Sizing is validated against your workload.</small></aside></section>
+
+<section class="pipeline"><div class="eyebrow">01 / ARCHITECTURE</div><h2>How it runs</h2><ol><li><span>01</span>Invoice</li><li><span>02</span>layout OCR</li><li><span>03</span>field validation</li><li><span>04</span>ERP-ready export</li></ol></section>
+<section class="detail-content"><article><div class="eyebrow">02 / COMPONENTS</div><h2>Inside the stack</h2><ul><li>PaddleOCR</li><li>Qwen3.5-9B schema extraction</li><li>PostgreSQL review queue</li><li>object storage</li></ul></article><article><div class="eyebrow">03 / DELIVERABLE</div><h2>What your team gets</h2><p>Evidence-linked JSON with totals reconciliation and editable exception records.</p><h3>Before you launch</h3><p>Treat OCR text as untrusted input. Use deterministic currency, tax and arithmetic checks and keep human approval for exceptions.</p><h3>Acceptance test</h3><p>Measure line-item accuracy and the rate of incorrect invoices that pass automatic checks.</p></article></section>
+<div class="source-list"><span>Technical references</span><a href="https://docs.vast.ai/guides/templates/advanced-setup">Vast.ai · custom Docker templates ↗</a><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR ↗</a><a href="https://huggingface.co/Qwen">Qwen · каталог моделей ↗</a></div>
+<section class="related"><div class="eyebrow">RELATED TEMPLATES</div><h2>More for this workload</h2><div class="grid"><article class="card blue" data-group="data" data-tier="scale" data-featured="0" data-search="vLLM; Qdrant hybrid search; Docling; tenant-scoped retrieval gateway Pass user identity into retrieval. Attach ACL metadata at ingestion and recheck cited documents before returning a response. Benchmark concurrent retrieval and generation separately. Qwen3.8-27B NVFP4 + Qwen3-Embedding-4B + Qwen3-Reranker-4B Scale">
+<a href="../presets/enterprise-rag.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">SCALE / 06</span></div>
+<div class="card-category">Knowledge & BI</div><h3>Qwen · Permission-Aware Knowledge RAG</h3><div class="model-line">Qwen3.8-27B NVFP4 + Qwen3-Embedding-4B + Qwen3-Reranker-4B</div><p>Answer questions across internal policy, support and engineering content with citations and per-user access checks.</p>
+<div class="card-bottom"><div><strong>2 × RTX 5090 · 32 GB each</strong><small>Generator + retrieval GPU</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card blue" data-group="data" data-tier="team" data-featured="0" data-search="Two vLLM pooling services; vector versioning; batched endpoints Pin embedding dimensions and text instructions. Rebuild the index when changing embedding representation. Size both services together. Qwen3-Embedding-4B + Qwen3-Reranker-4B Team">
+<a href="../presets/embeddings-api.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">TEAM / 07</span></div>
+<div class="card-category">Knowledge & BI</div><h3>Qwen3 · Search Ranking Service</h3><div class="model-line">Qwen3-Embedding-4B + Qwen3-Reranker-4B</div><p>Improve multilingual product or support search independently of the chat model.</p>
+<div class="card-bottom"><div><strong>1 × L40S 48 GB</strong><small>Two model services on one GPU</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card blue" data-group="data" data-tier="team" data-featured="0" data-search="vLLM; SQLGlot validation; PostgreSQL read-only role; semantic metric catalog Use an isolated read-only role, table allowlist, timeouts and result limits. Apply row-level access in the warehouse. Qwen3.8-27B NVFP4 Team">
+<a href="../presets/bi-text-to-sql.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">TEAM / 09</span></div>
+<div class="card-category">Knowledge & BI</div><h3>Qwen3.8 · Governed BI Analyst</h3><div class="model-line">Qwen3.8-27B NVFP4</div><p>Ask questions in plain English and get query results tied to approved revenue, churn or funnel definitions.</p>
+<div class="card-bottom"><div><strong>1 × RTX 5090 32 GB</strong><small>GPU + read-only warehouse</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article></div></section>
+</div></main>
+<footer><div class="wrap foot"><a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a><span>Model-specific GPU templates for Vast.ai</span><a href="mailto:launch@bigpu.site">launch@bigpu.site</a></div></footer><script defer src="https://vibemetrics.click/tracker.js" data-site-id="bigpu-site" data-site-key="u3wacGFm_N-RLF1WxZjMKaIMrgJOvzuhzjvyhXTuo_0"></script></body></html>

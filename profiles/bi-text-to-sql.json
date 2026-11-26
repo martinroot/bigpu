@@ -1,0 +1,29 @@
+{
+  "preset": "bi-text-to-sql",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "Qwen3.8-27B NVFP4",
+  "gpu_profile": "1 × RTX 5090 32 GB",
+  "topology": "GPU + read-only warehouse",
+  "disk_guide": "120 GB",
+  "components": [
+    "vLLM",
+    "SQLGlot validation",
+    "PostgreSQL read-only role",
+    "semantic metric catalog"
+  ],
+  "flow": [
+    "Question",
+    "approved metrics",
+    "SQL validation",
+    "result"
+  ],
+  "output": "A BI API that returns the metric definition, SQL and a bounded query result.",
+  "requirements": "Use an isolated read-only role, table allowlist, timeouts and result limits. Apply row-level access in the warehouse.",
+  "acceptance": "Replay business questions against trusted reports. Verify that writes and cross-tenant queries are blocked.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B",
+    "https://www.postgresql.org/docs/current/ddl-priv.html"
+  ]
+}

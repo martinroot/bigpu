@@ -1,0 +1,29 @@
+{
+  "preset": "document-intelligence",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "PaddleOCR-VL + Qwen3.5-9B",
+  "gpu_profile": "1 × L40S 48 GB",
+  "topology": "GPU worker + object storage",
+  "disk_guide": "160 GB",
+  "components": [
+    "PaddleOCR",
+    "Qwen3.5-9B schema extraction",
+    "PostgreSQL review queue",
+    "object storage"
+  ],
+  "flow": [
+    "Invoice",
+    "layout OCR",
+    "field validation",
+    "ERP-ready export"
+  ],
+  "output": "Evidence-linked JSON with totals reconciliation and editable exception records.",
+  "requirements": "Treat OCR text as untrusted input. Use deterministic currency, tax and arithmetic checks and keep human approval for exceptions.",
+  "acceptance": "Measure line-item accuracy and the rate of incorrect invoices that pass automatic checks.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/PaddlePaddle/PaddleOCR",
+    "https://huggingface.co/Qwen"
+  ]
+}

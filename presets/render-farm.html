@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e13"><title>Wan + FLUX · Multi-Model Render Farm — BI GPU</title><meta name="description" content="Route image and video jobs to separate GPU pools with reliable delivery and per-workspace quotas.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/main.css">
+
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#catalog">Catalog</a><a href="../index.html#launch">Deployment</a></nav>
+<a class="button button-nav" href="../index.html#contact">Request early access <span aria-hidden="true">↗</span></a></div></div>
+<main id="main" class="detail purple"><div class="wrap">
+<div class="breadcrumbs"><a href="../index.html#catalog">← All templates</a><span>Image & video / Scale</span></div>
+<section class="detail-hero"><div><div class="eyebrow"><span class="lamp"></span> TEMPLATE BI / 21 · Image & video</div><h1>Wan + FLUX · Multi-Model Render Farm</h1><p>Route image and video jobs to separate GPU pools with reliable delivery and per-workspace quotas.</p><div class="model-line">Wan2.2 TI2V-5B + FLUX.2 [klein] 4B</div><div class="actions"><a class="button primary" href="mailto:launch@bigpu.site?subject=BI%20GPU%20early%20access%20/%20Wan%20%2B%20FLUX%20%C2%B7%20Multi-Model%20Render%20Farm&amp;body=Work%20email%3A%20%0ACompany%20/%20lab%3A%20%0AWorkload%3A%20%0ATarget%20volume%20or%20quality%20metric%3A%20%0A">Request this template ↗</a><a class="button secondary" download href="../profiles/render-farm.json">Download spec ↓</a></div></div>
+<aside class="spec"><div class="spec-label"><span>DEPLOYMENT PROFILE</span><span>BI / 21</span></div><dl><div><dt>Starting GPU profile</dt><dd>4 × RTX 5090 · 32 GB each</dd></div><div><dt>Topology</dt><dd>Separate image and video pools</dd></div><div><dt>Disk estimate</dt><dd>180 GB / worker</dd></div></dl><small>Early-access specification. Sizing is validated against your workload.</small></aside></section>
+
+<section class="pipeline"><div class="eyebrow">01 / ARCHITECTURE</div><h2>How it runs</h2><ol><li><span>01</span>Client API</li><li><span>02</span>model queue</li><li><span>03</span>compatible worker</li><li><span>04</span>delivery</li></ol></section>
+<section class="detail-content"><article><div class="eyebrow">02 / COMPONENTS</div><h2>Inside the stack</h2><ul><li>ComfyUI</li><li>Redis queues</li><li>object storage</li><li>job leases</li><li>idempotent writes</li></ul></article><article><div class="eyebrow">03 / DELIVERABLE</div><h2>What your team gets</h2><p>A durable job endpoint with retries, priorities, quotas and completed-artifact lookup.</p><h3>Before you launch</h3><p>Scale pools independently. Run worker compatibility checks before lease acquisition and keep uploads outside the GPU hosts.</p><h3>Acceptance test</h3><p>Kill a worker mid-render. Confirm the job resumes or retries and produces a single final artifact record.</p></article></section>
+<div class="source-list"><span>Technical references</span><a href="https://docs.vast.ai/guides/templates/advanced-setup">Vast.ai · custom Docker templates ↗</a><a href="https://github.com/Wan-Video/Wan2.2">Alibaba · Wan2.2 ↗</a><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">Black Forest Labs · FLUX.2 [klein] 4B ↗</a><a href="https://docs.comfy.org/">ComfyUI · документация ↗</a><a href="https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html">AWS · S3 API ↗</a></div>
+<section class="related"><div class="eyebrow">RELATED TEMPLATES</div><h2>More for this workload</h2><div class="grid"><article class="card purple" data-group="media" data-tier="team" data-featured="0" data-search="ComfyUI; pinned custom nodes; FLUX.2 [klein] 4B; asset storage Review model, LoRA and node licenses. Keep custom nodes on an allowlist and run the UI behind authentication. FLUX.2 [klein] 4B Team">
+<a href="../presets/comfy-workspace.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">TEAM / 17</span></div>
+<div class="card-category">Image & video</div><h3>FLUX.2 · Brand Art Desk</h3><div class="model-line">FLUX.2 [klein] 4B</div><p>Give designers a shared library of locked ComfyUI workflows for editable brand imagery.</p>
+<div class="card-bottom"><div><strong>1 × RTX 5090 32 GB</strong><small>Single GPU workspace</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card purple" data-group="media" data-tier="scale" data-featured="0" data-search="ComfyUI; queue; object storage; deterministic mask compositing Use explicit masks and composite original product regions. Pin the model and workflow graph. FLUX.2 [klein] 4B Scale">
+<a href="../presets/flux-catalog.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">SCALE / 18</span></div>
+<div class="card-category">Image & video</div><h3>FLUX.2 · Product Image Factory</h3><div class="model-line">FLUX.2 [klein] 4B</div><p>Produce controlled product backgrounds and campaign variants without changing logos or packaging.</p>
+<div class="card-bottom"><div><strong>3 × RTX 5090 · 32 GB each</strong><small>Independent image workers</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card purple" data-group="media" data-tier="team" data-featured="0" data-search="Wan2.2 TI2V-5B; T5 CPU placement; FFmpeg; job queue The upstream 24 GB profile uses CPU offload. Host RAM, resolution and frame count materially affect latency. Wan2.2 TI2V-5B Team">
+<a href="../presets/wan-lite.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">TEAM / 19</span></div>
+<div class="card-category">Image & video</div><h3>Wan2.2 · Storyboard Renderer</h3><div class="model-line">Wan2.2 TI2V-5B</div><p>Turn text or reference frames into short motion tests before committing to full-quality renders.</p>
+<div class="card-bottom"><div><strong>1 × RTX 4090 24 GB</strong><small>Single GPU + CPU offload</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article></div></section>
+</div></main>
+<footer><div class="wrap foot"><a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a><span>Model-specific GPU templates for Vast.ai</span><a href="mailto:launch@bigpu.site">launch@bigpu.site</a></div></footer><script defer src="https://vibemetrics.click/tracker.js" data-site-id="bigpu-site" data-site-key="u3wacGFm_N-RLF1WxZjMKaIMrgJOvzuhzjvyhXTuo_0"></script></body></html>

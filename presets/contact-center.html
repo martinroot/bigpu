@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e13"><title>WhisperX + Qwen · Call QA — BI GPU</title><meta name="description" content="Score calls against your QA rubric and link each flag to the relevant speaker and timestamp.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/main.css">
+
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a>
+<nav aria-label="Main navigation"><a href="../index.html#catalog">Catalog</a><a href="../index.html#launch">Deployment</a></nav>
+<a class="button button-nav" href="../index.html#contact">Request early access <span aria-hidden="true">↗</span></a></div></div>
+<main id="main" class="detail rose"><div class="wrap">
+<div class="breadcrumbs"><a href="../index.html#catalog">← All templates</a><span>Speech & vision / Scale</span></div>
+<section class="detail-hero"><div><div class="eyebrow"><span class="lamp"></span> TEMPLATE BI / 23 · Speech & vision</div><h1>WhisperX + Qwen · Call QA</h1><p>Score calls against your QA rubric and link each flag to the relevant speaker and timestamp.</p><div class="model-line">Whisper large-v3 + Qwen3.5-9B</div><div class="actions"><a class="button primary" href="mailto:launch@bigpu.site?subject=BI%20GPU%20early%20access%20/%20WhisperX%20%2B%20Qwen%20%C2%B7%20Call%20QA&amp;body=Work%20email%3A%20%0ACompany%20/%20lab%3A%20%0AWorkload%3A%20%0ATarget%20volume%20or%20quality%20metric%3A%20%0A">Request this template ↗</a><a class="button secondary" download href="../profiles/contact-center.json">Download spec ↓</a></div></div>
+<aside class="spec"><div class="spec-label"><span>DEPLOYMENT PROFILE</span><span>BI / 23</span></div><dl><div><dt>Starting GPU profile</dt><dd>1 × L40S 48 GB</dd></div><div><dt>Topology</dt><dd>Sequential GPU stages</dd></div><div><dt>Disk estimate</dt><dd>180 GB</dd></div></dl><small>Early-access specification. Sizing is validated against your workload.</small></aside></section>
+
+<section class="pipeline"><div class="eyebrow">01 / ARCHITECTURE</div><h2>How it runs</h2><ol><li><span>01</span>Audio</li><li><span>02</span>diarization and ASR</li><li><span>03</span>redaction</li><li><span>04</span>rubric score</li></ol></section>
+<section class="detail-content"><article><div class="eyebrow">02 / COMPONENTS</div><h2>Inside the stack</h2><ul><li>WhisperX</li><li>speaker diarization</li><li>Qwen extraction</li><li>redaction rules</li></ul></article><article><div class="eyebrow">03 / DELIVERABLE</div><h2>What your team gets</h2><p>Speaker-tagged transcript, evidence-linked QA results and review records.</p><h3>Before you launch</h3><p>Confirm model access for diarization and define consent and retention controls for your recordings. Review overlap and language switching.</p><h3>Acceptance test</h3><p>Check speaker attribution, sensitive-field leakage and rubric agreement with human reviewers.</p></article></section>
+<div class="source-list"><span>Technical references</span><a href="https://docs.vast.ai/guides/templates/advanced-setup">Vast.ai · custom Docker templates ↗</a><a href="https://github.com/m-bain/whisperX">WhisperX ↗</a><a href="https://huggingface.co/Qwen">Qwen · каталог моделей ↗</a></div>
+<section class="related"><div class="eyebrow">RELATED TEMPLATES</div><h2>More for this workload</h2><div class="grid"><article class="card rose" data-group="sense" data-tier="team" data-featured="0" data-search="NeMo ASR; Parakeet TDT; FFmpeg; chunk queue Validate supported languages and timestamps on your recordings. Keep audio processing and retention within the selected workspace. Parakeet TDT 0.6B v3 Team">
+<a href="../presets/speech-transcription.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">TEAM / 22</span></div>
+<div class="card-category">Speech & vision</div><h3>Parakeet · Multilingual Audio Archive</h3><div class="model-line">Parakeet TDT 0.6B v3</div><p>Index interviews and recorded calls with timestamped transcripts for search and subtitle exports.</p>
+<div class="card-bottom"><div><strong>1 × RTX 4090 24 GB</strong><small>GPU batch worker</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card rose" data-group="sense" data-tier="scale" data-featured="0" data-search="PaddleOCR; page queue; deskew; object storage; confidence rules Route handwriting and degraded scans separately. Tune thresholds by form type and language. PP-OCRv5 Scale">
+<a href="../presets/ocr-at-scale.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">SCALE / 24</span></div>
+<div class="card-category">Speech & vision</div><h3>PaddleOCR · Claims Intake</h3><div class="model-line">PP-OCRv5</div><p>Digitize high volumes of claim forms and route low-confidence pages to human review.</p>
+<div class="card-bottom"><div><strong>2 × RTX 4090 · 24 GB each</strong><small>Two independent OCR workers</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card rose" data-group="sense" data-tier="scale" data-featured="0" data-search="DeepStream; TensorRT; YOLOX detector; RTSP ingress; event sink Measure codec and decode capacity at your FPS. Define access and retention before connecting production cameras. YOLOX via ONNX / TensorRT Scale">
+<a href="../presets/video-analytics.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">SCALE / 25</span></div>
+<div class="card-category">Speech & vision</div><h3>DeepStream · Warehouse Events</h3><div class="model-line">YOLOX via ONNX / TensorRT</div><p>Turn camera streams into zone events and anonymous object tracks for operations dashboards.</p>
+<div class="card-bottom"><div><strong>1 × L4 24 GB</strong><small>GPU inference + hardware decode</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article></div></section>
+</div></main>
+<footer><div class="wrap foot"><a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a><span>Model-specific GPU templates for Vast.ai</span><a href="mailto:launch@bigpu.site">launch@bigpu.site</a></div></footer><script defer src="https://vibemetrics.click/tracker.js" data-site-id="bigpu-site" data-site-key="u3wacGFm_N-RLF1WxZjMKaIMrgJOvzuhzjvyhXTuo_0"></script></body></html>

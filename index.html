@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e13"><title>BI GPU — Model-specific GPU templates for Vast.ai</title><meta name="description" content="30 model-specific GPU deployment templates for Vast.ai, from Qwen token fleets and team LoRA to RAG, video and research clusters.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/main.css">
+<script defer src="assets/catalog.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a>
+<nav aria-label="Main navigation"><a href="#catalog">Catalog</a><a href="#launch">Deployment</a></nav>
+<a class="button button-nav" href="#contact">Request early access <span aria-hidden="true">↗</span></a></div></div>
+<main id="main"><section class="hero wrap">
+<div class="hero-copy"><div class="eyebrow"><span class="lamp"></span> GPU DEPLOYMENT TEMPLATES FOR VAST.AI</div>
+<h1>Build the AI stack<br>you came for.<br><em>Target launch: 15 min.</em></h1>
+<p>Serve Qwen across ten RTX 5090s. Fine-tune a LoRA adapter from team-reviewed data. Run private video generation or a shared GPU lab. Pick a model-specific stack built around the outcome you need.</p>
+<div class="actions"><a href="#catalog" class="button primary">Explore 30 templates <span aria-hidden="true">↘</span></a><a href="#showcase" class="button secondary">See the flagship stacks</a></div>
+<div class="hero-note">15-minute readiness target for qualified hosts with a built image and warm weights. Cold pulls and multi-node setup are scoped separately.</div></div>
+<figure class="visual"><img src="assets/rack.svg" alt="" width="680" height="510" fetchpriority="high"><figcaption><span><i></i> DEPLOYMENT TOPOLOGY</span><span>VAST.AI / GPU NODES</span></figcaption></figure>
+</section>
+<div class="wrap"><div class="rail"><div><b>30</b><span>model-specific templates</span></div><div><b>10 ×</b><span>RTX 5090 flagship fleet</span></div><div><b>01 → N</b><span>single GPU to research cluster</span></div></div></div><section id="showcase" class="wrap showcase"><div class="eyebrow">01 / FLAGSHIP TEMPLATES</div><h2>Start with a workload.</h2>
+<div class="flag-grid">
+<a class="flag mint" href="presets/vllm-start.html"><div class="flag-top"><span>01 / INFERENCE ECONOMICS</span><span>↗</span></div><h3>Qwen3.8 Output Token Fleet</h3><p>10 RTX 5090s. One endpoint. Compare 1, 2 and 10 replicas using your output-token volume and GPU rate.</p><div class="replicas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Open the cost calculator →</strong></a>
+<a class="flag amber" href="presets/qlora-factory.html"><div class="flag-top"><span>11 / TEAM FINE-TUNING</span><span>↗</span></div><h3>Qwen Team LoRA Studio</h3><p>Contributors upload examples. Reviewers freeze the dataset. An operator launches training and checks the adapter against the baseline.</p><div class="stage-strip" aria-hidden="true"><span>UPLOAD</span><span>REVIEW</span><span>TRAIN</span><span>EVAL</span></div><strong>Try the dataset and dashboard demo →</strong></a>
+</div></section><section id="catalog" class="wrap catalog">
+<div class="eyebrow">02 / TEMPLATE CATALOG</div><div class="section-head"><div><h2>Find your exact stack.</h2><p>Search by checkpoint, GPU, framework or business workflow. Every template has a hardware profile and a measurable acceptance test.</p></div>
+<label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Qwen, RTX 5090, invoice OCR…" aria-label="Search by model or workload"></label></div>
+<div class="filter-line"><div class="filters" aria-label="Filter by workload"><button type="button" data-filter="all" aria-pressed="true">All <b>30</b></button><button type="button" data-filter="serve" aria-pressed="false">Inference & agents <b>5</b></button><button type="button" data-filter="data" aria-pressed="false">Knowledge & BI <b>5</b></button><button type="button" data-filter="tune" aria-pressed="false">Fine-tuning & eval <b>6</b></button><button type="button" data-filter="media" aria-pressed="false">Image & video <b>5</b></button><button type="button" data-filter="sense" aria-pressed="false">Speech & vision <b>5</b></button><button type="button" data-filter="ops" aria-pressed="false">Labs & infrastructure <b>4</b></button></div>
+<label class="tier">Team size <select id="tier"><option value="all">All profiles</option><option value="team">Team</option><option value="scale">Scale</option><option value="lab">Lab</option></select></label></div>
+<div class="result-bar"><span id="result-count" role="status">30 of 30 templates</span><span>CHECKPOINT / GPU / TOPOLOGY</span></div>
+<div class="grid"><article class="card mint" data-group="serve" data-tier="scale" data-featured="1" data-search="vLLM with a pinned 27B NVFP4 revision; queue-aware gateway; versioned usage logs; Prometheus Use one complete checkpoint per card. Start with an 8K text-only profile and eager mode, which the upstream single-card recipe uses to avoid CUDA graph capture OOM. Cap concurrency and test the pinned SM120 runtime. The optional Qwen3.7-Max route is a separately billed external API and must be explicitly enabled. Validate the alternative 35B MoE checkpoint on the same host profile before switching. Inferact/Qwen3.8-27B-NVFP4 · Qwen3.6-35B-A3B NVFP4 alternative Scale vMLL vLLM Qwen3.7 Qwen 3.7 R5090">
+<a href="presets/vllm-start.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">↗</span><span class="card-index">SCALE / 01</span></div>
+<div class="card-category">Inference & agents</div><h3>Qwen3.8 · Output Token Fleet</h3><div class="model-line">Inferact/Qwen3.8-27B-NVFP4 · Qwen3.6-35B-A3B NVFP4 alternative</div><p>Drive down the cost of long answers, agent runs and content generation across ten independent RTX 5090 replicas.</p>
+<div class="card-bottom"><div><strong>10 × RTX 5090 · 32 GB each</strong><small>10 × TP1 replicas</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card amber" data-group="tune" data-tier="team" data-featured="1" data-search="Dataset intake UI for CSV and JSONL; Argilla review workspace; Axolotl and PEFT; MLflow tracking; private artifact storage The design separates contributor, reviewer and trainer permissions. Strip sensitive data, dedupe and split by customer or source before approval. Checkpoint outside the GPU host and keep the dataset workspace off the rental worker. Qwen3.5-9B · QLoRA Team">
+<a href="presets/qlora-factory.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◈</span><span class="card-index">TEAM / 11</span></div>
+<div class="card-category">Fine-tuning & eval</div><h3>Qwen · Team LoRA Studio</h3><div class="model-line">Qwen3.5-9B · QLoRA</div><p>Turn reviewed team examples into a deployable adapter for ticket routing, tone, extraction or response format.</p>
+<div class="card-bottom"><div><strong>1 × L40S 48 GB</strong><small>Persistent workspace + rented trainer</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card blue" data-group="data" data-tier="scale" data-featured="1" data-search="vLLM; Qdrant hybrid search; Docling; tenant-scoped retrieval gateway Pass user identity into retrieval. Attach ACL metadata at ingestion and recheck cited documents before returning a response. Benchmark concurrent retrieval and generation separately. Qwen3.8-27B NVFP4 + Qwen3-Embedding-4B + Qwen3-Reranker-4B Scale">
+<a href="presets/enterprise-rag.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">SCALE / 06</span></div>
+<div class="card-category">Knowledge & BI</div><h3>Qwen · Permission-Aware Knowledge RAG</h3><div class="model-line">Qwen3.8-27B NVFP4 + Qwen3-Embedding-4B + Qwen3-Reranker-4B</div><p>Answer questions across internal policy, support and engineering content with citations and per-user access checks.</p>
+<div class="card-bottom"><div><strong>2 × RTX 5090 · 32 GB each</strong><small>Generator + retrieval GPU</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card purple" data-group="media" data-tier="scale" data-featured="1" data-search="Wan2.2 A14B; ComfyUI or native runner; moderation hooks; artifact TTL Local rendering uses Wan2.2 or compatible licensed client weights. Wan3.0 is an optional external API with its own rules and separate opt-in. Wan2.2 T2V/I2V-A14B + approved LoRA Scale">
+<a href="presets/wan-custom.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">SCALE / 20</span></div>
+<div class="card-category">Image & video</div><h3>Wan · Private Video Policy Studio</h3><div class="model-line">Wan2.2 T2V/I2V-A14B + approved LoRA</div><p>Run private video generation with workspace-level content, access and retention policies.</p>
+<div class="card-bottom"><div><strong>1 × H100 80 GB</strong><small>Single GPU worker + policy gateway</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card blue" data-group="data" data-tier="team" data-featured="1" data-search="vLLM; SQLGlot validation; PostgreSQL read-only role; semantic metric catalog Use an isolated read-only role, table allowlist, timeouts and result limits. Apply row-level access in the warehouse. Qwen3.8-27B NVFP4 Team">
+<a href="presets/bi-text-to-sql.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">TEAM / 09</span></div>
+<div class="card-category">Knowledge & BI</div><h3>Qwen3.8 · Governed BI Analyst</h3><div class="model-line">Qwen3.8-27B NVFP4</div><p>Ask questions in plain English and get query results tied to approved revenue, churn or funnel definitions.</p>
+<div class="card-bottom"><div><strong>1 × RTX 5090 32 GB</strong><small>GPU + read-only warehouse</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card teal" data-group="ops" data-tier="lab" data-featured="1" data-search="vLLM; expert parallelism; Triton MoE backend; NCCL; trace replay The upstream H200 profile requires expert parallelism for this FP8 checkpoint. Qualify intra-node fabric first. A second node serves independent requests through the gateway. Qwen3.8-Flash-Next-FP8 Lab">
+<a href="presets/distributed-llm.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌘</span><span class="card-index">LAB / 28</span></div>
+<div class="card-category">Labs & infrastructure</div><h3>Qwen3.8 · Flash-Next Lab Cluster</h3><div class="model-line">Qwen3.8-Flash-Next-FP8</div><p>Benchmark a large open MoE on a datacenter node, then add a second replica for higher load or failover.</p>
+<div class="card-bottom"><div><strong>8 × H200 per node</strong><small>TEP8 · optional second node</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card mint" data-group="serve" data-tier="team" data-featured="0" data-search="vLLM; gpt-oss-120b; Harmony parsing; per-route reasoning budgets 80 GB is a starting model profile. Cap context and concurrency against measured peak memory. Keep tool execution isolated in the application layer. gpt-oss-120b · native MXFP4 Team">
+<a href="presets/llm-70b.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">↗</span><span class="card-index">TEAM / 02</span></div>
+<div class="card-category">Inference & agents</div><h3>gpt-oss-120B · Long-Answer Node</h3><div class="model-line">gpt-oss-120b · native MXFP4</div><p>Serve complex synthesis and long-form research on an 80 GB card with explicit reasoning budgets.</p>
+<div class="card-bottom"><div><strong>1 × H100 80 GB</strong><small>Single node · TP1</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card mint" data-group="serve" data-tier="scale" data-featured="0" data-search="LiteLLM Proxy; vLLM; task-class policies; per-tenant usage External escalation is opt-in per tenant. A failed response can be rerouted before streaming begins. Deduplicate any tool side effects using request IDs. Qwen3.5-9B + Qwen3.8-27B + Qwen3.7-Max API Scale vMLL vLLM Qwen3.7 Qwen 3.7 R5090">
+<a href="presets/mllm-router.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">↗</span><span class="card-index">SCALE / 03</span></div>
+<div class="card-category">Inference & agents</div><h3>Qwen · Agent Escalation Router</h3><div class="model-line">Qwen3.5-9B + Qwen3.8-27B + Qwen3.7-Max API</div><p>Run routine tool calls locally and escalate difficult coding or research to a stronger route with its own spend ceiling.</p>
+<div class="card-bottom"><div><strong>2 × RTX 5090 · 32 GB each</strong><small>Independent models + opt-in API</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card mint" data-group="serve" data-tier="team" data-featured="0" data-search="vLLM; Qwen3-VL-8B-Instruct; JSON Schema; review queue Fix image size and schema limits. Calibrate thresholds with hard negatives and route ambiguous decisions to review. Qwen3-VL-8B-Instruct Team">
+<a href="presets/vision-llm.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">↗</span><span class="card-index">TEAM / 04</span></div>
+<div class="card-category">Inference & agents</div><h3>Qwen3-VL · Visual QA API</h3><div class="model-line">Qwen3-VL-8B-Instruct</div><p>Turn product photos and UI screenshots into schema-checked inspection results.</p>
+<div class="card-bottom"><div><strong>1 × RTX 5090 32 GB</strong><small>Single VLM endpoint</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card mint" data-group="serve" data-tier="scale" data-featured="0" data-search="TensorRT-LLM; Llama 3.1 8B Instruct; build and replay harness The engine build is tied to the selected GPU architecture, runtime and shape profiles. Check Llama terms for the intended use. Llama 3.1 8B Instruct · BF16 / FP8 Scale">
+<a href="presets/trt-performance.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">↗</span><span class="card-index">SCALE / 05</span></div>
+<div class="card-category">Inference & agents</div><h3>Llama 3.1 · Low-Latency Engine</h3><div class="model-line">Llama 3.1 8B Instruct · BF16 / FP8</div><p>Tune a fixed assistant workload for first-token latency and throughput on Hopper.</p>
+<div class="card-bottom"><div><strong>1 × H100 80 GB</strong><small>Single node · pinned engine</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card blue" data-group="data" data-tier="team" data-featured="0" data-search="Two vLLM pooling services; vector versioning; batched endpoints Pin embedding dimensions and text instructions. Rebuild the index when changing embedding representation. Size both services together. Qwen3-Embedding-4B + Qwen3-Reranker-4B Team">
+<a href="presets/embeddings-api.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">TEAM / 07</span></div>
+<div class="card-category">Knowledge & BI</div><h3>Qwen3 · Search Ranking Service</h3><div class="model-line">Qwen3-Embedding-4B + Qwen3-Reranker-4B</div><p>Improve multilingual product or support search independently of the chat model.</p>
+<div class="card-bottom"><div><strong>1 × L40S 48 GB</strong><small>Two model services on one GPU</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card blue" data-group="data" data-tier="team" data-featured="0" data-search="PaddleOCR; Qwen3.5-9B schema extraction; PostgreSQL review queue; object storage Treat OCR text as untrusted input. Use deterministic currency, tax and arithmetic checks and keep human approval for exceptions. PaddleOCR-VL + Qwen3.5-9B Team">
+<a href="presets/document-intelligence.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">TEAM / 08</span></div>
+<div class="card-category">Knowledge & BI</div><h3>PaddleOCR-VL · Invoice Intake</h3><div class="model-line">PaddleOCR-VL + Qwen3.5-9B</div><p>Extract invoice totals, line items and references into a review queue before ERP import.</p>
+<div class="card-bottom"><div><strong>1 × L40S 48 GB</strong><small>GPU worker + object storage</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card blue" data-group="data" data-tier="lab" data-featured="0" data-search="RAPIDS cuDF and cuML; Parquet; JupyterLab; feature manifest Use chronological splits and point-in-time joins. Profile GPU memory and disk I/O with real partition sizes. cuDF + cuML Random Forest Lab">
+<a href="presets/gpu-etl.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-index">LAB / 10</span></div>
+<div class="card-category">Knowledge & BI</div><h3>RAPIDS · Churn Feature Workbench</h3><div class="model-line">cuDF + cuML Random Forest</div><p>Build weekly churn features from event logs and hand reproducible snapshots to analysts and ML teams.</p>
+<div class="card-bottom"><div><strong>1 × L40S 48 GB</strong><small>GPU batch worker</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card amber" data-group="tune" data-tier="lab" data-featured="0" data-search="Argilla pair review; TRL DPOTrainer; PEFT; MLflow; versioned evaluation set Balance preference pairs by scenario and answer length. Keep policy changes and evaluation rubrics versioned. Qwen3.5-9B · SFT adapter + DPO Lab">
+<a href="presets/preference-tuning.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◈</span><span class="card-index">LAB / 12</span></div>
+<div class="card-category">Fine-tuning & eval</div><h3>Qwen · Preference Alignment Lab</h3><div class="model-line">Qwen3.5-9B · SFT adapter + DPO</div><p>Train a support or editorial assistant from reviewer-ranked answers and compare policies before release.</p>
+<div class="card-bottom"><div><strong>2 × L40S · 48 GB each</strong><small>One node · distributed trainer</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card amber" data-group="tune" data-tier="lab" data-featured="0" data-search="LLM Compressor; vLLM; private calibration corpus; release manifest Choose the supported compression recipe for the actual model revision and intended serving GPU. Confirm checkpoint terms before redistribution. Llama 3.3 70B Instruct · AWQ / GPTQ Lab">
+<a href="presets/awq-gptq.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◈</span><span class="card-index">LAB / 13</span></div>
+<div class="card-category">Fine-tuning & eval</div><h3>Llama · INT4 Release Foundry</h3><div class="model-line">Llama 3.3 70B Instruct · AWQ / GPTQ</div><p>Convert a licensed 70B checkpoint into a tested deployment candidate for a smaller GPU fleet.</p>
+<div class="card-bottom"><div><strong>2 × H100 · 80 GB each</strong><small>Same-node build and validation</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card amber" data-group="tune" data-tier="lab" data-featured="0" data-search="LLM Compressor; vLLM; NVFP4; quality gate A 96 GB card provides calibration headroom. Re-run the exact NVFP4 artifact on the intended SM120 host and check available kernels. Qwen3.8-27B · BF16 / NVFP4 Lab">
+<a href="presets/fp8-lab.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◈</span><span class="card-index">LAB / 14</span></div>
+<div class="card-category">Fine-tuning & eval</div><h3>Qwen3.8 · Blackwell Quantization Lab</h3><div class="model-line">Qwen3.8-27B · BF16 / NVFP4</div><p>Find the least expensive serving precision that passes your reasoning and structured-output tests.</p>
+<div class="card-bottom"><div><strong>1 × RTX PRO 6000 Blackwell 96 GB</strong><small>Single GPU build and replay</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card amber" data-group="tune" data-tier="team" data-featured="0" data-search="llama.cpp; importance matrix; CPU and GPU test scripts Verify the architecture support of the pinned converter and test on the actual destination hardware. Retain the original tokenizer configuration. Qwen3.8-27B · GGUF Q4/Q5/Q8 Team">
+<a href="presets/gguf-export.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◈</span><span class="card-index">TEAM / 15</span></div>
+<div class="card-category">Fine-tuning & eval</div><h3>Qwen3.8 · Offline GGUF Factory</h3><div class="model-line">Qwen3.8-27B · GGUF Q4/Q5/Q8</div><p>Package an assistant for customer laptops or isolated sites with a measured memory budget.</p>
+<div class="card-bottom"><div><strong>1 × RTX 5090 32 GB + CPU RAM</strong><small>Build on CPU · test GPU offload</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card amber" data-group="tune" data-tier="lab" data-featured="0" data-search="lm-evaluation-harness; vLLM; MLflow; private task fixtures Freeze the dataset, templates and runtime. Keep customer fixtures and logs behind team access controls. Qwen3.8-27B vs gpt-oss-20b Lab">
+<a href="presets/eval-bench.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◈</span><span class="card-index">LAB / 16</span></div>
+<div class="card-category">Fine-tuning & eval</div><h3>LLM Release Gate</h3><div class="model-line">Qwen3.8-27B vs gpt-oss-20b</div><p>Block costly regressions before promoting a model, prompt, adapter or quantization to production.</p>
+<div class="card-bottom"><div><strong>1 × L40S 48 GB</strong><small>Sequential GPU evaluation</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card purple" data-group="media" data-tier="team" data-featured="0" data-search="ComfyUI; pinned custom nodes; FLUX.2 [klein] 4B; asset storage Review model, LoRA and node licenses. Keep custom nodes on an allowlist and run the UI behind authentication. FLUX.2 [klein] 4B Team">
+<a href="presets/comfy-workspace.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">TEAM / 17</span></div>
+<div class="card-category">Image & video</div><h3>FLUX.2 · Brand Art Desk</h3><div class="model-line">FLUX.2 [klein] 4B</div><p>Give designers a shared library of locked ComfyUI workflows for editable brand imagery.</p>
+<div class="card-bottom"><div><strong>1 × RTX 5090 32 GB</strong><small>Single GPU workspace</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card purple" data-group="media" data-tier="scale" data-featured="0" data-search="ComfyUI; queue; object storage; deterministic mask compositing Use explicit masks and composite original product regions. Pin the model and workflow graph. FLUX.2 [klein] 4B Scale">
+<a href="presets/flux-catalog.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">SCALE / 18</span></div>
+<div class="card-category">Image & video</div><h3>FLUX.2 · Product Image Factory</h3><div class="model-line">FLUX.2 [klein] 4B</div><p>Produce controlled product backgrounds and campaign variants without changing logos or packaging.</p>
+<div class="card-bottom"><div><strong>3 × RTX 5090 · 32 GB each</strong><small>Independent image workers</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card purple" data-group="media" data-tier="team" data-featured="0" data-search="Wan2.2 TI2V-5B; T5 CPU placement; FFmpeg; job queue The upstream 24 GB profile uses CPU offload. Host RAM, resolution and frame count materially affect latency. Wan2.2 TI2V-5B Team">
+<a href="presets/wan-lite.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">TEAM / 19</span></div>
+<div class="card-category">Image & video</div><h3>Wan2.2 · Storyboard Renderer</h3><div class="model-line">Wan2.2 TI2V-5B</div><p>Turn text or reference frames into short motion tests before committing to full-quality renders.</p>
+<div class="card-bottom"><div><strong>1 × RTX 4090 24 GB</strong><small>Single GPU + CPU offload</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card purple" data-group="media" data-tier="scale" data-featured="0" data-search="ComfyUI; Redis queues; object storage; job leases; idempotent writes Scale pools independently. Run worker compatibility checks before lease acquisition and keep uploads outside the GPU hosts. Wan2.2 TI2V-5B + FLUX.2 [klein] 4B Scale">
+<a href="presets/render-farm.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-index">SCALE / 21</span></div>
+<div class="card-category">Image & video</div><h3>Wan + FLUX · Multi-Model Render Farm</h3><div class="model-line">Wan2.2 TI2V-5B + FLUX.2 [klein] 4B</div><p>Route image and video jobs to separate GPU pools with reliable delivery and per-workspace quotas.</p>
+<div class="card-bottom"><div><strong>4 × RTX 5090 · 32 GB each</strong><small>Separate image and video pools</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card rose" data-group="sense" data-tier="team" data-featured="0" data-search="NeMo ASR; Parakeet TDT; FFmpeg; chunk queue Validate supported languages and timestamps on your recordings. Keep audio processing and retention within the selected workspace. Parakeet TDT 0.6B v3 Team">
+<a href="presets/speech-transcription.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">TEAM / 22</span></div>
+<div class="card-category">Speech & vision</div><h3>Parakeet · Multilingual Audio Archive</h3><div class="model-line">Parakeet TDT 0.6B v3</div><p>Index interviews and recorded calls with timestamped transcripts for search and subtitle exports.</p>
+<div class="card-bottom"><div><strong>1 × RTX 4090 24 GB</strong><small>GPU batch worker</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card rose" data-group="sense" data-tier="scale" data-featured="0" data-search="WhisperX; speaker diarization; Qwen extraction; redaction rules Confirm model access for diarization and define consent and retention controls for your recordings. Review overlap and language switching. Whisper large-v3 + Qwen3.5-9B Scale">
+<a href="presets/contact-center.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">SCALE / 23</span></div>
+<div class="card-category">Speech & vision</div><h3>WhisperX + Qwen · Call QA</h3><div class="model-line">Whisper large-v3 + Qwen3.5-9B</div><p>Score calls against your QA rubric and link each flag to the relevant speaker and timestamp.</p>
+<div class="card-bottom"><div><strong>1 × L40S 48 GB</strong><small>Sequential GPU stages</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card rose" data-group="sense" data-tier="scale" data-featured="0" data-search="PaddleOCR; page queue; deskew; object storage; confidence rules Route handwriting and degraded scans separately. Tune thresholds by form type and language. PP-OCRv5 Scale">
+<a href="presets/ocr-at-scale.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">SCALE / 24</span></div>
+<div class="card-category">Speech & vision</div><h3>PaddleOCR · Claims Intake</h3><div class="model-line">PP-OCRv5</div><p>Digitize high volumes of claim forms and route low-confidence pages to human review.</p>
+<div class="card-bottom"><div><strong>2 × RTX 4090 · 24 GB each</strong><small>Two independent OCR workers</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card rose" data-group="sense" data-tier="scale" data-featured="0" data-search="DeepStream; TensorRT; YOLOX detector; RTSP ingress; event sink Measure codec and decode capacity at your FPS. Define access and retention before connecting production cameras. YOLOX via ONNX / TensorRT Scale">
+<a href="presets/video-analytics.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">SCALE / 25</span></div>
+<div class="card-category">Speech & vision</div><h3>DeepStream · Warehouse Events</h3><div class="model-line">YOLOX via ONNX / TensorRT</div><p>Turn camera streams into zone events and anonymous object tracks for operations dashboards.</p>
+<div class="card-bottom"><div><strong>1 × L4 24 GB</strong><small>GPU inference + hardware decode</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card rose" data-group="sense" data-tier="team" data-featured="0" data-search="Qwen3-TTS; pronunciation dictionary; FFmpeg; batch export Use approved voices. Require explicit rights and consent for custom voice assets and test each language separately. Qwen3-TTS 1.7B CustomVoice Team">
+<a href="presets/tts-studio.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">◉</span><span class="card-index">TEAM / 26</span></div>
+<div class="card-category">Speech & vision</div><h3>Qwen3-TTS · Localization Studio</h3><div class="model-line">Qwen3-TTS 1.7B CustomVoice</div><p>Create product narration with approved voices and repeatable brand pronunciation.</p>
+<div class="card-bottom"><div><strong>1 × RTX 4090 24 GB</strong><small>Single audio worker</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card teal" data-group="ops" data-tier="lab" data-featured="0" data-search="Ray Jobs; shard manifests; object storage; idempotent writes Set up private reachability between nodes and externalize job state and artifacts. Use interruptible hosts only for restartable shards. Qwen3-Embedding-4B + PaddleOCR Lab">
+<a href="presets/ray-batch.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌘</span><span class="card-index">LAB / 27</span></div>
+<div class="card-category">Labs & infrastructure</div><h3>Ray · Overnight Document Backfill</h3><div class="model-line">Qwen3-Embedding-4B + PaddleOCR</div><p>Reprocess millions of pages with resumable shards and a ledger of completed work.</p>
+<div class="card-bottom"><div><strong>4 × RTX 5090 · 32 GB each</strong><small>Ray head + 4 GPU workers</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card teal" data-group="ops" data-tier="lab" data-featured="0" data-search="DCGM Exporter; Prometheus; Grafana; workload labels; usage counters Separate tenant usage from shared idle capacity. Confirm GPU counters are available on the rented host class. vLLM metrics + NVIDIA DCGM Lab">
+<a href="presets/gpu-observability.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌘</span><span class="card-index">LAB / 29</span></div>
+<div class="card-category">Labs & infrastructure</div><h3>GPU Fleet · Cost &amp; Reliability Console</h3><div class="model-line">vLLM metrics + NVIDIA DCGM</div><p>Attribute GPU-hours and output tokens to teams and catch idle capacity, OOMs and degraded hosts.</p>
+<div class="card-bottom"><div><strong>CPU control plane + GPU exporters</strong><small>Shared telemetry across workers</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article><article class="card teal" data-group="ops" data-tier="lab" data-featured="0" data-search="Slurm; OCI images; object storage; model snapshots; MLflow Requires a qualified private network, separate identity and shared artifact storage. Measure cold and warm readiness on each host class. PyTorch + Slurm + model snapshot cache Lab">
+<a href="presets/warm-start.html">
+<div class="card-top"><span class="card-symbol" aria-hidden="true">⌘</span><span class="card-index">LAB / 30</span></div>
+<div class="card-category">Labs & infrastructure</div><h3>Lab Workspace · Reproducible GPU Runs</h3><div class="model-line">PyTorch + Slurm + model snapshot cache</div><p>Give multiple research groups a shared queue with pinned environments, quotas and restartable experiments.</p>
+<div class="card-bottom"><div><strong>4 × H100 80 GB + CPU control node</strong><small>Slurm cluster · private network</small></div><span class="card-link">View template <b aria-hidden="true">↗</b></span></div>
+</a></article></div>
+<div id="no-results" class="empty" hidden><h3>No matching templates</h3><p>Try a different model name or clear your filters.</p><button type="button" class="button secondary" id="reset">Clear filters</button></div></section><section class="launch" id="launch"><div class="wrap"><div class="eyebrow">03 / VAST.AI DEPLOYMENT</div><h2>From GPU offer to first request.</h2>
+<div class="steps">
+<article><span>01</span><h3>Pick the checkpoint and profile</h3><p>Choose the exact model, precision, GPU memory and network topology for your use case.</p></article>
+<article><span>02</span><h3>Qualify the host</h3><p>Check the driver, disk and host availability. For shared-model clusters, qualify the network fabric before booking the fleet.</p></article>
+<article><span>03</span><h3>Boot and verify</h3><p>Supply the verified image digest, model cache and secrets to a Vast.ai template. Run readiness and the workload acceptance check.</p></article></div>
+<p class="fine">This early-access catalog contains deployment specifications. OCI images and Vast.ai launch links require a build and host validation. The 15-minute target ends at the first readiness check. Dataset processing, training and full benchmark runs have separate timelines.</p>
+<a class="text-link" href="https://docs.vast.ai/guides/templates/advanced-setup">Vast.ai template documentation ↗</a></div></section><section id="contact" class="wrap contact"><div><div class="eyebrow">04 / EARLY ACCESS</div><h2>Bring a real workload.</h2><p>Tell us which template you need and what it must achieve. Include your model, dataset shape or expected traffic, and a GPU budget.</p></div>
+<a class="button primary" href="mailto:launch@bigpu.site?subject=BI%20GPU%20early%20access&amp;body=Work%20email%3A%20%0ACompany%20/%20lab%3A%20%0AWorkload%3A%20%0ATarget%20volume%20or%20quality%20metric%3A%20%0A">Request early access by email <span aria-hidden="true">↗</span></a></section></main>
+<footer><div class="wrap foot"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> BI<span class="brand-gpu">GPU</span></a><span>Model-specific GPU templates for Vast.ai</span><a href="mailto:launch@bigpu.site">launch@bigpu.site</a></div></footer><script defer src="https://vibemetrics.click/tracker.js" data-site-id="bigpu-site" data-site-key="u3wacGFm_N-RLF1WxZjMKaIMrgJOvzuhzjvyhXTuo_0"></script></body></html>

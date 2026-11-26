@@ -1,0 +1,32 @@
+{
+  "preset": "eval-bench",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "Qwen3.8-27B vs gpt-oss-20b",
+  "gpu_profile": "1 × L40S 48 GB",
+  "topology": "Sequential GPU evaluation",
+  "disk_guide": "200 GB",
+  "components": [
+    "lm-evaluation-harness",
+    "vLLM",
+    "MLflow",
+    "private task fixtures"
+  ],
+  "flow": [
+    "Candidate",
+    "paired replay",
+    "segmented scorecard",
+    "release gate"
+  ],
+  "output": "Per-task cost and quality comparisons with failure examples and versioned acceptance thresholds.",
+  "requirements": "Freeze the dataset, templates and runtime. Keep customer fixtures and logs behind team access controls.",
+  "acceptance": "Run twice against the same fixture version and check that known regressions fail the gate.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/EleutherAI/lm-evaluation-harness",
+    "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/",
+    "https://www.mlflow.org/docs/latest/tracking/",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B",
+    "https://github.com/openai/gpt-oss"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "preset": "qlora-factory",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "Qwen3.5-9B · QLoRA",
+  "gpu_profile": "1 × L40S 48 GB",
+  "topology": "Persistent workspace + rented trainer",
+  "disk_guide": "240 GB / trainer",
+  "components": [
+    "Dataset intake UI for CSV and JSONL",
+    "Argilla review workspace",
+    "Axolotl and PEFT",
+    "MLflow tracking",
+    "private artifact storage"
+  ],
+  "flow": [
+    "Contributor upload",
+    "reviewer approval",
+    "frozen dataset",
+    "training dashboard",
+    "release candidate"
+  ],
+  "output": "A contributor inbox, reviewer queue, pinned dataset version, training dashboard and versioned LoRA adapter. The operator selects a task template, starts a run and compares baseline and adapter on held-out examples.",
+  "requirements": "The design separates contributor, reviewer and trainer permissions. Strip sensitive data, dedupe and split by customer or source before approval. Checkpoint outside the GPU host and keep the dataset workspace off the rental worker.",
+  "acceptance": "Validate upload-to-adapter lineage, test role boundaries and resume from checkpoint. Promote only after task-specific holdout gains and regression checks.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://huggingface.co/Qwen",
+    "https://docs.axolotl.ai/docs/qlora.html",
+    "https://docs.argilla.io/latest/",
+    "https://www.mlflow.org/docs/latest/tracking/"
+  ],
+  "workspace_roles": {
+    "contributor": "Upload examples and fix validation errors.",
+    "reviewer": "Review and freeze a deduplicated, redacted train/holdout snapshot.",
+    "trainer": "Launch or resume a run and compare baseline against adapter."
+  },
+  "training_dashboard": [
+    "train and validation loss",
+    "tokens/s",
+    "peak VRAM",
+    "GPU-hours",
+    "checkpoint status",
+    "holdout score"
+  ]
+}

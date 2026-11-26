@@ -1,0 +1,32 @@
+{
+  "preset": "render-farm",
+  "status": "design_specification",
+  "audience": "Scale",
+  "models": "Wan2.2 TI2V-5B + FLUX.2 [klein] 4B",
+  "gpu_profile": "4 × RTX 5090 · 32 GB each",
+  "topology": "Separate image and video pools",
+  "disk_guide": "180 GB / worker",
+  "components": [
+    "ComfyUI",
+    "Redis queues",
+    "object storage",
+    "job leases",
+    "idempotent writes"
+  ],
+  "flow": [
+    "Client API",
+    "model queue",
+    "compatible worker",
+    "delivery"
+  ],
+  "output": "A durable job endpoint with retries, priorities, quotas and completed-artifact lookup.",
+  "requirements": "Scale pools independently. Run worker compatibility checks before lease acquisition and keep uploads outside the GPU hosts.",
+  "acceptance": "Kill a worker mid-render. Confirm the job resumes or retries and produces a single final artifact record.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/Wan-Video/Wan2.2",
+    "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+    "https://docs.comfy.org/",
+    "https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html"
+  ]
+}

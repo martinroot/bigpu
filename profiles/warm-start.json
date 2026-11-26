@@ -1,0 +1,31 @@
+{
+  "preset": "warm-start",
+  "status": "design_specification",
+  "audience": "Lab",
+  "models": "PyTorch + Slurm + model snapshot cache",
+  "gpu_profile": "4 × H100 80 GB + CPU control node",
+  "topology": "Slurm cluster · private network",
+  "disk_guide": "500 GB / cache node",
+  "components": [
+    "Slurm",
+    "OCI images",
+    "object storage",
+    "model snapshots",
+    "MLflow"
+  ],
+  "flow": [
+    "User submission",
+    "quota",
+    "cached runtime",
+    "checkpoint and results"
+  ],
+  "output": "A research workspace design with project partitions, queue priority, lineage and shared benchmark reports.",
+  "requirements": "Requires a qualified private network, separate identity and shared artifact storage. Measure cold and warm readiness on each host class.",
+  "acceptance": "Run two teams with different quotas, preempt a restartable job, recover its checkpoint and reconcile usage.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://slurm.schedmd.com/documentation.html",
+    "https://www.mlflow.org/docs/latest/tracking/",
+    "https://docs.vast.ai/guides/instances/docker-environment"
+  ]
+}

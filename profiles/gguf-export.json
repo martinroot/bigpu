@@ -1,0 +1,28 @@
+{
+  "preset": "gguf-export",
+  "status": "design_specification",
+  "audience": "Team",
+  "models": "Qwen3.8-27B · GGUF Q4/Q5/Q8",
+  "gpu_profile": "1 × RTX 5090 32 GB + CPU RAM",
+  "topology": "Build on CPU · test GPU offload",
+  "disk_guide": "240 GB",
+  "components": [
+    "llama.cpp",
+    "importance matrix",
+    "CPU and GPU test scripts"
+  ],
+  "flow": [
+    "Pinned weights",
+    "GGUF conversion",
+    "quantize",
+    "device replay"
+  ],
+  "output": "Offline package with checksums, run instructions and a memory and quality matrix.",
+  "requirements": "Verify the architecture support of the pinned converter and test on the actual destination hardware. Retain the original tokenizer configuration.",
+  "acceptance": "Reproduce the conversion and measure RAM, VRAM, generation speed and quality on target devices.",
+  "sources": [
+    "https://docs.vast.ai/guides/templates/advanced-setup",
+    "https://github.com/ggml-org/llama.cpp",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B"
+  ]
+}
